@@ -1,4 +1,5 @@
 import SwiftUI
+import SimKit
 import SimStudioCore
 
 /// The left column: every resource type in the package with its count, each
@@ -21,7 +22,7 @@ struct TypeTree: View {
         let groups: [GroupNode]
     }
 
-    @State private var nodes: [TypeNode] = []
+    @ViewState private var nodes: [TypeNode] = []
 
     var body: some View {
         List(selection: $selection) {

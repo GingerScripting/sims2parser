@@ -1,12 +1,13 @@
 import SwiftUI
+import SimKit
 import SimStudioCore
 
 /// A small hex/decimal entry field for u32 ids. Shows hex, accepts either.
 struct IdField: View {
     let label: String
     @Binding var value: UInt32
-    @State private var text: String = ""
-    @State private var bad = false
+    @ViewState private var text: String = ""
+    @ViewState private var bad = false
 
     var body: some View {
         LabeledContent(label) {
@@ -35,12 +36,12 @@ struct NewResourceSheet: View {
     @ObservedObject var session: PackageSession
     @Environment(\.dismiss) private var dismiss
 
-    @State private var type: UInt32 = 0x53545223   // STR#
-    @State private var group: UInt32 = 0xFFFFFFFF
-    @State private var instance: UInt32 = 0x1000
-    @State private var instanceHi: UInt32 = 0
-    @State private var sourceURL: URL?
-    @State private var sizeText = "0"
+    @ViewState private var type: UInt32 = 0x53545223   // STR#
+    @ViewState private var group: UInt32 = 0xFFFFFFFF
+    @ViewState private var instance: UInt32 = 0x1000
+    @ViewState private var instanceHi: UInt32 = 0
+    @ViewState private var sourceURL: URL?
+    @ViewState private var sizeText = "0"
 
     private var tgi: TGI { TGI(type: type, group: group, instance: instance, instanceHi: instanceHi) }
     private var exists: Bool { session.rows.contains { $0.tgi == tgi } }
@@ -104,10 +105,10 @@ struct RenameSheet: View {
     let tgi: TGI
     @Environment(\.dismiss) private var dismiss
 
-    @State private var type: UInt32 = 0
-    @State private var group: UInt32 = 0
-    @State private var instance: UInt32 = 0
-    @State private var instanceHi: UInt32 = 0
+    @ViewState private var type: UInt32 = 0
+    @ViewState private var group: UInt32 = 0
+    @ViewState private var instance: UInt32 = 0
+    @ViewState private var instanceHi: UInt32 = 0
 
     private var newTGI: TGI { TGI(type: type, group: group, instance: instance, instanceHi: instanceHi) }
     private var collides: Bool { newTGI != tgi && session.rows.contains { $0.tgi == newTGI } }

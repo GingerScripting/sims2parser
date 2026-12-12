@@ -1,4 +1,5 @@
 import SwiftUI
+import SimKit
 
 /// Loads the random-event table exported from the planning spreadsheet,
 /// falling back to a built-in copy of the same 50 events.
@@ -105,7 +106,7 @@ enum RollerMode: String, CaseIterable, Identifiable {
 }
 
 struct RandomizerView: View {
-    @State private var mode: RollerMode = .event
+    @ViewState private var mode: RollerMode = .event
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -126,9 +127,9 @@ struct RandomizerView: View {
 }
 
 struct EventRollerView: View {
-    @State private var table = RandomEvents.load()
-    @State private var rollNumber: Int?
-    @State private var dieFace = 5
+    @ViewState private var table = RandomEvents.load()
+    @ViewState private var rollNumber: Int?
+    @ViewState private var dieFace = 5
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {

@@ -1,4 +1,5 @@
 import SwiftUI
+import SimKit
 import SimStudioCore
 
 /// Decimal integer entry.
@@ -18,8 +19,8 @@ struct HexField: View {
     @Binding var value: Int
     var digits: Int = 4
     var width: CGFloat = 96
-    @State private var text = ""
-    @State private var bad = false
+    @ViewState private var text = ""
+    @ViewState private var bad = false
 
     private func render(_ v: Int) -> String { String(format: "0x%0\(digits)X", v) }
 

@@ -16,8 +16,8 @@ struct ChangeReviewView: View {
     var onInsert: ([Change], UUID?) -> Void
     var onCancel: () -> Void
 
-    @State private var picked: Set<UUID>
-    @State private var destination: UUID?
+    @ViewState private var picked: Set<UUID>
+    @ViewState private var destination: UUID?
 
     init(hoodName: String, changes: [Change], entries: [JournalEntry],
          selectedEntry: UUID?, newEntryTitle: String,
@@ -28,9 +28,9 @@ struct ChangeReviewView: View {
         self.newEntryTitle = newEntryTitle
         self.onInsert = onInsert
         self.onCancel = onCancel
-        _picked = State(initialValue: Set(changes.map { $0.id }))
+        _picked = ViewState(initialValue: Set(changes.map { $0.id }))
         // Default to the open entry, but only if there is one to default to.
-        _destination = State(initialValue: entries.contains { $0.id == selectedEntry }
+        _destination = ViewState(initialValue: entries.contains { $0.id == selectedEntry }
                              ? selectedEntry : entries.last?.id)
     }
 

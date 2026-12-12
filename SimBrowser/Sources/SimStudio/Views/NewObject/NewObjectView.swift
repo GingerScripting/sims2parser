@@ -12,16 +12,16 @@ struct NewObjectView: View {
     @Environment(\.dismiss) private var dismiss
 
     enum Step { case choose, name }
-    @State private var step: Step = .choose
-    @State private var selected: CatalogEntry?
-    @State private var search = ""
-    @State private var category: Int? = nil          // a function-sort bit, or nil for all
-    @State private var source: Source = .all
-    @State private var identity = ProjectIdentity(name: "", description: "", price: 0, roomFlags: 0, functionFlags: 0)
-    @State private var kind: ProjectKind = .object
-    @State private var lookName = ""
-    @State private var recolourable: Recolourable?
-    @State private var swatches: [String: NSImage] = [:]
+    @ViewState private var step: Step = .choose
+    @ViewState private var selected: CatalogEntry?
+    @ViewState private var search = ""
+    @ViewState private var category: Int? = nil          // a function-sort bit, or nil for all
+    @ViewState private var source: Source = .all
+    @ViewState private var identity = ProjectIdentity(name: "", description: "", price: 0, roomFlags: 0, functionFlags: 0)
+    @ViewState private var kind: ProjectKind = .object
+    @ViewState private var lookName = ""
+    @ViewState private var recolourable: Recolourable?
+    @ViewState private var swatches: [String: NSImage] = [:]
     // onAppear fires more than once for a window's root view.
     @MainActor private static var autoOpened = false
 

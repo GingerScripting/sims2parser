@@ -1,4 +1,5 @@
 import SwiftUI
+import SimKit
 
 /// Rolls what the game asks you for when a child becomes a teen: one Aspiration,
 /// two Turn Ons and one Turn Off.
@@ -108,7 +109,7 @@ enum Attraction {
 // MARK: - View
 
 struct AttractionRollerView: View {
-    @State private var roll = Attraction.roll()
+    @ViewState private var roll = Attraction.roll()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {

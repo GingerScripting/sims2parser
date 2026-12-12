@@ -23,15 +23,15 @@ struct FamilyTreeView: View {
     var onSelect: (Sim) -> Void
     var onClose: () -> Void
 
-    @State private var ego: Sim
-    @State private var zoom: CGFloat = 1
+    @ViewState private var ego: Sim
+    @ViewState private var zoom: CGFloat = 1
 
     init(root: Sim, hood: Hood, onSelect: @escaping (Sim) -> Void, onClose: @escaping () -> Void) {
         self.root = root
         self.hood = hood
         self.onSelect = onSelect
         self.onClose = onClose
-        _ego = State(initialValue: root)
+        _ego = ViewState(initialValue: root)
     }
 
     private var chart: FamilyTree.Chart { FamilyTree.chart(for: ego, in: hood) }
@@ -208,7 +208,7 @@ fileprivate struct TreeBox: View {
     let isRoot: Bool
     var onTap: () -> Void
 
-    @State private var hovering = false
+    @ViewState private var hovering = false
 
     var body: some View {
         Button(action: onTap) {

@@ -9,8 +9,8 @@ import SimStudioCore
 struct BhavEditor: View {
     @Binding var draft: JSONValue
     @ObservedObject var session: PackageSession
-    @State private var selected: Int?
-    @State private var warnings: [String] = []
+    @ViewState private var selected: Int?
+    @ViewState private var warnings: [String] = []
 
     private var meta: BhavMeta? { session.bhavMeta }
     private var instructions: [JSONValue] { draft["instructions"]?.arrayValue ?? [] }
@@ -264,8 +264,8 @@ struct InstructionForm: View {
 struct RawBytesField: View {
     @Binding var bytes: [UInt8]
     let expected: Int
-    @State private var text = ""
-    @State private var bad = false
+    @ViewState private var text = ""
+    @ViewState private var bad = false
 
     var body: some View {
         TextField("", text: $text)

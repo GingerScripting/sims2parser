@@ -1,4 +1,5 @@
 import SwiftUI
+import SimKit
 import SimStudioCore
 import AppKit
 
@@ -47,18 +48,18 @@ struct CloneSheet: View {
     @ObservedObject var session: PackageSession
     @Environment(\.dismiss) private var dismiss
 
-    @State private var objects: [ObjectInfo] = []
-    @State private var selected: ObjectInfo?
-    @State private var name = ""
-    @State private var descriptionText = ""
-    @State private var priceText = ""
-    @State private var guid: UInt32 = 0
-    @State private var autoGuid = true
-    @State private var aggressive = false
-    @State private var scanning = false
-    @State private var scan: ScanResult?
-    @State private var result: CloneResult?
-    @State private var running = false
+    @ViewState private var objects: [ObjectInfo] = []
+    @ViewState private var selected: ObjectInfo?
+    @ViewState private var name = ""
+    @ViewState private var descriptionText = ""
+    @ViewState private var priceText = ""
+    @ViewState private var guid: UInt32 = 0
+    @ViewState private var autoGuid = true
+    @ViewState private var aggressive = false
+    @ViewState private var scanning = false
+    @ViewState private var scan: ScanResult?
+    @ViewState private var result: CloneResult?
+    @ViewState private var running = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -193,7 +194,7 @@ struct CloneSheet: View {
 /// `IdField` without the label, for use inside `LabeledContent`.
 struct IdOnlyField: View {
     @Binding var value: UInt32
-    @State private var text = ""
+    @ViewState private var text = ""
 
     var body: some View {
         TextField("0x00000000", text: $text)
@@ -216,9 +217,9 @@ struct IdOnlyField: View {
 struct MergeSheet: View {
     @ObservedObject var session: PackageSession
     @Environment(\.dismiss) private var dismiss
-    @State private var source: URL?
-    @State private var replace = false
-    @State private var result: MergeResult?
+    @ViewState private var source: URL?
+    @ViewState private var replace = false
+    @ViewState private var result: MergeResult?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -264,7 +265,7 @@ struct SplitSheet: View {
     @ObservedObject var session: PackageSession
     let tgis: [TGI]
     @Environment(\.dismiss) private var dismiss
-    @State private var remove = false
+    @ViewState private var remove = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -297,11 +298,11 @@ struct SplitSheet: View {
 struct DoctorSheet: View {
     @ObservedObject var session: PackageSession
     @Environment(\.dismiss) private var dismiss
-    @State private var downloadsOnly = true
-    @State private var hashFiles = false
-    @State private var running = false
-    @State private var result: DoctorResult?
-    @State private var showInfo = false
+    @ViewState private var downloadsOnly = true
+    @ViewState private var hashFiles = false
+    @ViewState private var running = false
+    @ViewState private var result: DoctorResult?
+    @ViewState private var showInfo = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {

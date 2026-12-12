@@ -8,7 +8,7 @@ struct SimDetailView: View {
     var journalMentions: [JournalMention] = []
     var onOpenJournal: (UUID) -> Void = { _ in }
     var onShowFamilyTree: () -> Void = {}
-    @State private var openPartners: Set<Int> = []
+    @ViewState private var openPartners: Set<Int> = []
 
     var body: some View {
         ScrollView {

@@ -17,8 +17,8 @@ struct DetailPane: View {
         var id: String { rawValue }
     }
 
-    @State private var tab: Tab = .hex
-    @State private var lastTGI: TGI?
+    @ViewState private var tab: Tab = .hex
+    @ViewState private var lastTGI: TGI?
 
     var body: some View {
         Group {
@@ -133,12 +133,12 @@ struct DetailPane: View {
 struct EditorHost: View {
     @ObservedObject var session: PackageSession
     let detail: ResourceDetail
-    @State private var draft: JSONValue
+    @ViewState private var draft: JSONValue
 
     init(session: PackageSession, detail: ResourceDetail) {
         self.session = session
         self.detail = detail
-        _draft = State(initialValue: detail.decoded ?? .null)
+        _draft = ViewState(initialValue: detail.decoded ?? .null)
     }
 
     private var original: JSONValue { detail.decoded ?? .null }
@@ -207,7 +207,7 @@ struct EditorHost: View {
 /// The decompiler's output for a BHAV: the flat listing and the branch tree.
 struct BhavTextView: View {
     let render: BhavRender
-    @State private var showTree = true
+    @ViewState private var showTree = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {

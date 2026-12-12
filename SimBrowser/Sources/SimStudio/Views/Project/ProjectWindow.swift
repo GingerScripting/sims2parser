@@ -10,14 +10,14 @@ struct ProjectWindow: View {
     @ObservedObject var session: PackageSession
 
     enum Page: Hashable { case identity, looks, interactions, resources }
-    @State private var page: Page = Launch.page == "resources" ? .resources : Launch.page == "looks" ? .looks : .identity
-    @State private var filter: TreeFilter = .all
-    @State private var search = ""
-    @State private var showNewResource = false
-    @State private var tool: Tool?
-    @State private var notice: String?
-    @State private var askReplace = false
-    @State private var swatch: NSImage?
+    @ViewState private var page: Page = Launch.page == "resources" ? .resources : Launch.page == "looks" ? .looks : .identity
+    @ViewState private var filter: TreeFilter = .all
+    @ViewState private var search = ""
+    @ViewState private var showNewResource = false
+    @ViewState private var tool: Tool?
+    @ViewState private var notice: String?
+    @ViewState private var askReplace = false
+    @ViewState private var swatch: NSImage?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -198,7 +198,7 @@ enum ProjectActions {
 struct IdentityPage: View {
     @ObservedObject var session: PackageSession
     let swatch: NSImage?
-    @State private var draft = ProjectIdentity(name: "", description: "", price: 0, roomFlags: 0, functionFlags: 0)
+    @ViewState private var draft = ProjectIdentity(name: "", description: "", price: 0, roomFlags: 0, functionFlags: 0)
 
     private var functionSort: [SortBit] { session.meta?.functionSort ?? [] }
     private var roomSort: [SortBit] { session.meta?.roomSort ?? [] }

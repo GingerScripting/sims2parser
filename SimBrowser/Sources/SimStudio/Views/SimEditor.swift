@@ -9,10 +9,10 @@ import SimKit
 /// exactly as they do for any other resource.
 struct SimsPane: View {
     @ObservedObject var session: PackageSession
-    @State private var search = ""
-    @State private var selected: Int? = Launch.sim
+    @ViewState private var search = ""
+    @ViewState private var selected: Int? = Launch.sim
     // Held here, not in SimEditor, so the tab survives picking another sim.
-    @State private var tab: SimTab = Launch.tab ?? .overview
+    @ViewState private var tab: SimTab = Launch.tab ?? .overview
 
     private var filtered: [SimRow] {
         let q = search.trimmingCharacters(in: .whitespaces).lowercased()
@@ -80,12 +80,12 @@ struct SimEditor: View {
     let nid: Int
     @Binding var tab: SimTab
 
-    @State private var detail: SimDetail?
-    @State private var draft: [String: Int] = [:]
-    @State private var loading = false
-    @State private var portrait: NSImage?
+    @ViewState private var detail: SimDetail?
+    @ViewState private var draft: [String: Int] = [:]
+    @ViewState private var loading = false
+    @ViewState private var portrait: NSImage?
     // `SIMSTUDIO_PROFILE=1` opens the Profile sheet at launch, for snapshots.
-    @State private var showProfile = ProcessInfo.processInfo.environment["SIMSTUDIO_PROFILE"] != nil
+    @ViewState private var showProfile = ProcessInfo.processInfo.environment["SIMSTUDIO_PROFILE"] != nil
 
     private var meta: HoodMeta? { session.hoodMeta }
     private var changed: [String: Int] {
@@ -188,8 +188,8 @@ struct RelationshipsView: View {
     @ObservedObject var session: PackageSession
     let detail: SimDetail
     let meta: HoodMeta?
-    @State private var drafts: [Int: [String: Int]] = [:]
-    @State private var selected: Int?
+    @ViewState private var drafts: [Int: [String: Int]] = [:]
+    @ViewState private var selected: Int?
 
     private var rels: [Relationship] { detail.relationships }
 
@@ -289,10 +289,10 @@ struct TokensView: View {
     @ObservedObject var session: PackageSession
     let detail: SimDetail
     let meta: HoodMeta?
-    @State private var first: [SimToken] = []
-    @State private var second: [SimToken] = []
-    @State private var selection: String?
-    @State private var onlyMemories = true
+    @ViewState private var first: [SimToken] = []
+    @ViewState private var second: [SimToken] = []
+    @ViewState private var selection: String?
+    @ViewState private var onlyMemories = true
 
     private var changed: Bool { first != detail.tokens.first || second != detail.tokens.second }
 

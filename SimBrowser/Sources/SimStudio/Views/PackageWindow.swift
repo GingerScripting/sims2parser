@@ -55,17 +55,17 @@ enum TreeFilter: Hashable {
 
 struct PackageWindow: View {
     @ObservedObject var session: PackageSession
-    @State private var filter: TreeFilter = .all
-    @State private var search = ""
-    @State private var showNewResource = false
-    @State private var tool: Tool?
+    @ViewState private var filter: TreeFilter = .all
+    @ViewState private var search = ""
+    @ViewState private var showNewResource = false
+    @ViewState private var tool: Tool?
 
     enum Mode: String, CaseIterable, Identifiable {
         case resources = "Resources"
         case sims = "Sims"
         var id: String { rawValue }
     }
-    @State private var mode: Mode = Launch.sim == nil ? .resources : .sims
+    @ViewState private var mode: Mode = Launch.sim == nil ? .resources : .sims
 
     var body: some View {
         Group {

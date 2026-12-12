@@ -1,4 +1,5 @@
 import SwiftUI
+import SimKit
 import SimStudioCore
 import AppKit
 import SceneKit
@@ -10,10 +11,10 @@ struct PreviewPane: View {
     @ObservedObject var session: PackageSession
     let detail: ResourceDetail
 
-    @State private var texture: TexturePreview?
-    @State private var mesh: MeshPreview?
-    @State private var error: String?
-    @State private var loading = false
+    @ViewState private var texture: TexturePreview?
+    @ViewState private var mesh: MeshPreview?
+    @ViewState private var error: String?
+    @ViewState private var loading = false
 
     var body: some View {
         Group {

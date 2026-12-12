@@ -1,4 +1,5 @@
 import SwiftUI
+import SimKit
 import SimStudioCore
 import AppKit
 
@@ -10,9 +11,9 @@ struct ResourceTable: View {
     var onNewResource: () -> Void
     var onSplit: ([TGI]) -> Void = { _ in }
 
-    @State private var sortOrder = [KeyPathComparator(\ResourceRow.typeName), KeyPathComparator(\ResourceRow.instance)]
-    @State private var renameTarget: TGI?
-    @State private var deleteTargets: [TGI] = []
+    @ViewState private var sortOrder = [KeyPathComparator(\ResourceRow.typeName), KeyPathComparator(\ResourceRow.instance)]
+    @ViewState private var renameTarget: TGI?
+    @ViewState private var deleteTargets: [TGI] = []
 
     private var sorted: [ResourceRow] { rows.sorted(using: sortOrder) }
 

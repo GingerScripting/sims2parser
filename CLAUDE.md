@@ -318,6 +318,16 @@ When a format is unknown, the workflow that works is `s2savediff.py`: snapshot,
 change exactly one thing in-game, snapshot again, diff. That's how the Business
 Rewards Lua table was found.
 
+## `@ViewState`, never `@State`
+
+From the macOS 27 SDK, SwiftUI's `@State` is a macro whose plugin ships with
+Xcode, not the Command Line Tools, so a bare `@State` fails the build with
+"external macro implementation type 'SwiftUIMacros.StateMacro' could not be
+found". `SimKit/ViewState.swift` aliases the underlying `State<Value>` type,
+which is still in the SDK and applies as a plain property wrapper. Write
+`@ViewState` (and `ViewState(initialValue:)`) instead. `@StateObject`,
+`@FocusState` and `@AppStorage` are still ordinary types and are unaffected.
+
 ## macOS 26 layout gotcha
 
 A `ScrollView` in a window's root SwiftUI hierarchy can shift sibling views

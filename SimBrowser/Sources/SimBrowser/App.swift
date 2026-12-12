@@ -146,27 +146,27 @@ enum ViewMode: String, CaseIterable {
 struct ContentView: View {
     @EnvironmentObject var store: DataStore
     @StateObject private var journal = JournalStore()
-    @State private var mode: ViewMode = .sims
-    @State private var journalSelection: UUID?
+    @ViewState private var mode: ViewMode = .sims
+    @ViewState private var journalSelection: UUID?
     /// Remembered across launches, so the app reopens on the hood you actually
     /// play rather than whichever one sorts first. Empty before the first pick;
     /// `hood` falls back to the first hood whenever this matches nothing, which
     /// also covers a remembered hood that has since been removed or renamed.
     @AppStorage("lastHoodID") private var hoodID: String = ""
-    @State private var search = ""
-    @State private var ageFilter = "All"
-    @State private var typeFilter: SimTypeFilter = .playable
-    @State private var genderFilter = "All"
-    @State private var aspirationFilter = "All"
+    @ViewState private var search = ""
+    @ViewState private var ageFilter = "All"
+    @ViewState private var typeFilter: SimTypeFilter = .playable
+    @ViewState private var genderFilter = "All"
+    @ViewState private var aspirationFilter = "All"
     /// Traits left out of the dictionary are unset. Only the ones the user has
     /// actually pointed somewhere are stored.
-    @State private var traitStates = [TraitFilter: TraitState]()
-    @State private var selection = Set<Sim>()
-    @State private var showRandomizer = false
-    @State private var showChangeReview = false
+    @ViewState private var traitStates = [TraitFilter: TraitState]()
+    @ViewState private var selection = Set<Sim>()
+    @ViewState private var showRandomizer = false
+    @ViewState private var showChangeReview = false
     /// Non-nil while the family tree sheet is up. Presented from here rather
     /// than from SimDetailView, which lives inside its own NSHostingView.
-    @State private var treeSim: Sim?
+    @ViewState private var treeSim: Sim?
 
     private var activeTraits: [(TraitFilter, TraitState)] {
         TraitFilter.allCases.compactMap { trait in

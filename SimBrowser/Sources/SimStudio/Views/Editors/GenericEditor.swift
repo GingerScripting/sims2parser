@@ -1,4 +1,5 @@
 import SwiftUI
+import SimKit
 import SimStudioCore
 
 /// Fallback for a decoded type without a dedicated form: the JSON the
@@ -6,8 +7,8 @@ import SimStudioCore
 /// this is a valid edit; anything else comes back as a build error on Apply.
 struct GenericEditor: View {
     @Binding var draft: JSONValue
-    @State private var text = ""
-    @State private var parseError: String?
+    @ViewState private var text = ""
+    @ViewState private var parseError: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {

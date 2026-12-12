@@ -1,10 +1,11 @@
 import SwiftUI
+import SimKit
 import SimStudioCore
 
 /// BCON: up to 255 u16 tuning constants and a flag byte.
 struct BconEditor: View {
     @Binding var draft: JSONValue
-    @State private var hex = false
+    @ViewState private var hex = false
 
     private var count: Int { draft["values"]?.arrayValue?.count ?? 0 }
     private let columns = [GridItem(.adaptive(minimum: 150), spacing: 8)]

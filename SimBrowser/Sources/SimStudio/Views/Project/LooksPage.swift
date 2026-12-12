@@ -9,9 +9,9 @@ import SimKit
 /// listed as fixed. Every change is one undo step, applied as it is made.
 struct LooksPage: View {
     @ObservedObject var session: PackageSession
-    @State private var selected: String?
-    @State private var newName = ""
-    @State private var confirmRemove = false
+    @ViewState private var selected: String?
+    @ViewState private var newName = ""
+    @ViewState private var confirmRemove = false
 
     private var inventory: LooksInventory? { session.looks }
     private var looks: LooksInfo { session.project?.looks ?? LooksInfo(items: [], keepGameOptions: true) }
@@ -155,7 +155,7 @@ struct LooksPage: View {
 struct LookHeader: View {
     @ObservedObject var session: PackageSession
     let look: Look
-    @State private var name = ""
+    @ViewState private var name = ""
 
     var body: some View {
         HStack(spacing: 14) {
@@ -191,14 +191,14 @@ struct SubsetCard: View {
     let subset: SubsetInfo
 
     enum Mode: Hashable { case original, picture, tint }
-    @State private var mode: Mode = .original
-    @State private var color = Color(red: 0.2, green: 0.5, blue: 0.7)
-    @State private var strength = 0.8
-    @State private var lightness = 0.0
-    @State private var preview: NSImage?
-    @State private var previewKey = ""
-    @State private var dragging = false
-    @State private var importing = false
+    @ViewState private var mode: Mode = .original
+    @ViewState private var color = Color(red: 0.2, green: 0.5, blue: 0.7)
+    @ViewState private var strength = 0.8
+    @ViewState private var lightness = 0.0
+    @ViewState private var preview: NSImage?
+    @ViewState private var previewKey = ""
+    @ViewState private var dragging = false
+    @ViewState private var importing = false
 
     private var source: LookSource? { look.subsets[subset.name] }
     private var original: NSImage? {
