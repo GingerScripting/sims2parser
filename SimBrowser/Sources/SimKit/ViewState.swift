@@ -1,5 +1,4 @@
 import SwiftUI
-import SimKit
 
 /// SwiftUI's `State`, reached through an alias. Use `@ViewState` wherever you
 /// would write `@ViewState`.
